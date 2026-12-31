@@ -1,6 +1,6 @@
 # Credits
 
-AFK Warden (Fixed by NightraTV)
+AFK Warden (by NightraTV)
 
 
 ## AFK Warden
@@ -69,7 +69,7 @@ boundaries between adjacent windows.
 
 ## RuneApps hosted resources
 
-AFK Warden (Fixed by NightraTV) loads AFK Warden stylesheets, alarm sounds, popup
+AFK Warden (by NightraTV) loads AFK Warden stylesheets, alarm sounds, popup
 styles, and the optional speech endpoint from `runeapps.org` at runtime. Those
 files are not redistributed in this repository.
 
