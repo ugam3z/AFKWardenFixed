@@ -19,8 +19,8 @@ window.nwAudioPicker=function(){
  wrap.append(btn("Show device names",async()=>{try{(await navigator.mediaDevices.getUserMedia({audio:true})).getTracks().forEach(t=>t.stop());await fill()}catch(e){note.textContent="Device access was blocked."}}));
  fill().catch(()=>note.textContent="Couldn't list devices.");return wrap};
 
-// sheathe box editor
-function editor(key="nwSheathe",live="nwBox",title="Adjust sheathe box",size={w:7,h:80}){
+// XP box editor
+function editor(key,live,title,size){
  const get=()=>JSON.parse(localStorage.getItem(key)||"null")||window[live];
  const set=b=>localStorage.setItem(key,JSON.stringify(b));
  const info=el("div"),show=()=>{const b=get();info.textContent=b?`X ${b.x}, Y ${b.y}, ${b.w} × ${b.h}`:"Box not found yet. Use Place at mouse."};
@@ -33,8 +33,7 @@ function editor(key="nwSheathe",live="nwBox",title="Adjust sheathe box",size={w:
   btn("Reset to automatic",()=>{localStorage.removeItem(key);location.reload()}));show()}
 
 // info and box buttons on alert rows
-const why={sheathe:"The gear (worn equipment) interface wasn't found. Open it, keep it fully visible and opaque, or use Box to place the area by hand.",
- xpcounter:"The XP counter wasn't found. Show the XP panel with its total XP icon, or use Box to place the area over your skill's XP number.",
+const why={xpcounter:"The XP counter wasn't found. Show the XP panel with its total XP icon, or use Box to place the area over your skill's XP number.",
  actionbar:"The icon for this stat wasn't found. Keep the stat bars visible and unobstructed, at 100% interface scaling.",
  chat:"No chat box was found. Open chat, then use Scan in Settings.",
  buffs:"The buff bar wasn't found. Make sure it's visible and has at least one buff."};
@@ -42,7 +41,6 @@ function decorate(){for(const a of document.querySelectorAll("#alertroot .alerte
  const type=(a.className.match(/alerter-(\w+)/)||[])[1],name=a.querySelector(".al-name");
  const i=el("button",{type:"button",className:"nw-btn nw-info",textContent:"i",title:"Why isn't this working?",onclick:()=>box("Why this alert isn't working",el("p",{textContent:why[type]||"The interface this alert watches wasn't found. Open it and keep it unobstructed."}))});
  name.before(i);
- if(type==="sheathe")name.before(el("button",{type:"button",className:"nw-btn",textContent:"Box",title:"Move or resize the detection box",onclick:()=>editor()}));
  if(type==="xpcounter")name.before(el("button",{type:"button",className:"nw-btn",textContent:"Box",title:"Move or resize the XP area",onclick:()=>editor("nwXp","nwXpBox","Adjust XP box",{w:80,h:16})}))}}
 addEventListener("DOMContentLoaded",()=>{new MutationObserver(decorate).observe(document.getElementById("alertroot"),{childList:true,subtree:true});decorate()});
 })();
