@@ -1,0 +1,136 @@
+.alerter{padding:4px 4px 1px; flex-grow:1; max-height:27px;}
+.alerter.notfunctional{background:#050000;}
+	.al-button{float:right; width:16px; height:16px; cursor:pointer;}
+	.al-button:hover{background-position:0px -16px;}
+	.al-name{}
+	.alerter.notfunctional .al-name{opacity:0.5; text-decoration:line-through;}
+	.al-bar{background:rgba(255,255,255,0.1); height:5px;}
+	.alerter.triggered .al-bar{background:rgba(255,0,0,0.12); height:5px;}
+	.al-barinner{background:#888; height:100%;}
+	.alerter.triggered .al-barinner{background:#5D1616;}
+	.al-settings{background:url("https://runeapps.org/apps/alt1/afkscape/settingstrans.png");}
+	.al-remove{background:url("https://runeapps.org/apps/alt1/afkscape/removealerter.png");}
+	.al-help{background:url("https://runeapps.org/apps/alt1/afkscape/helpicon.png");}
+	.al-pause{background:url("https://runeapps.org/apps/alt1/afkscape/pause.png"); background-position:0px 0px;}
+	.al-pause:hover{background-position:0px 16px;}
+	.alerter.paused .al-pause{background-position:-16px 0px;}
+	.alerter.paused .al-pause:hover{background-position:-16px -16px;}
+	.alerter.paused .al-name::after{content:" - paused";}
+	.alerter.paused .al-name{opacity:0.5;}
+	.alerter.paused .al-bar{opacity:0.5;}
+
+#settingsbar{width:100%;}
+#alertwrapper{background:rgba(0,0,0,0.4); position:absolute; top:26px; left:0px; right:0px; bottom:0px; overflow:auto;}
+#alertroot{display:flex; flex-flow:column; min-height:100%;}
+
+.triggerlines{margin:1px 5px 5px;}
+	.triggerlines-head{overflow:auto;}
+		.triggerlines-addstring{float:right; background-image:url("https://runeapps.org/apps/alt1/afkscape/add.png");}
+		.triggerlines-addcolor{float:right; background-image:url("https://runeapps.org/apps/alt1/afkscape/add.png");}
+		.triggerlines-clear{float:right; background-image:url("https://runeapps.org/apps/alt1/afkscape/deleteall.png");}
+	.triggerlines-body{}
+		.triggerlines-emptyline{color:rgba(0,0,0,0.8); text-align:center; max-width:70%; margin:0px auto;}
+		.triggerlines-line{display:flex; align-items:center;}
+		.triggerlines-text{width:70%; flex-grow:1;}
+		.triggerlines-percent{width:20%; flex-grow:1;}
+		.triggerlines-remove{background-image:url("https://runeapps.org/apps/alt1/afkscape/remove.png");}
+		.triggerlines-colbox{width:50%; flex-grow:1; min-width:70px; border:1px solid darkgray; background:#1c2931; align-self:stretch; text-shadow:1px 1px 0px #000; cursor:pointer; padding:2px;}
+		.triggerlines-colpart{width:43px; flex-grow:1;}
+
+.buffinput{margin:1px 5px 5px;}
+	.buffinput-section{overflow:auto;}
+		.buffinput-buff{float:left; border:1px solid #ccc; margin:1px; cursor:pointer;}
+		.buffinput-buff:hover{border:1px solid #888;}
+		.buffinput-buff.selected{outline:1px solid blue;}
+		.buffinput-reload{display:inline-block; width:1.2em; height:1.2em; background:url("https://runeapps.org/apps/alt1/afkscape/reload.png"); cursor:pointer; background-size:cover; margin-left:5px; vertical-align:bottom;}
+
+.alarminput{}
+	.alarminput{}
+
+.presetentry{text-align:center; cursor:pointer; padding:3px 5px;}
+.presetentry:hover{background:rgba(128,128,128,0.2);}
+.presetentry.selected{background:rgba(128,128,128,0.5);}
+
+.filebar{height:220px; margin:0px 2px;}
+	.file{padding:2px; cursor:default; height:16px;}
+	.file:hover{background:rgba(128,128,128,0.2);}
+	.file.selected{background:rgba(128,128,128,0.5);}
+		.filebutton{width:16px; height:16px; float:right; cursor:pointer;}
+		.filebutton:hover{background-position:0px -16px;}
+		.savefile{background-image:url("https://runeapps.org/apps/alt1/afkscape/savefile.png");}
+		.deletefile{background-image:url("https://runeapps.org/apps/alt1/afkscape/deletefile.png");}
+		.loadfile{background-image:url("https://runeapps.org/apps/alt1/afkscape/loadfile.png");}
+		.exportfile{background-image:url("https://runeapps.org/apps/alt1/afkscape/exportfile.png");}
+		.editfile{background-image:url("https://runeapps.org/apps/alt1/afkscape/editfile.png");}
+
+.iconbutton{width:18px; height:18px; cursor:pointer; min-width:18px;}
+.iconbutton:hover{background-position:0px -18px;}
+
+.menubutton{margin:1px;}
+#presetbutton, #intropreset{background-image:url("https://runeapps.org/apps/alt1/afkscape/loadpreset.png");}
+#addalertbutton, #introaddalert{background-image:url("https://runeapps.org/apps/alt1/afkscape/emptybutton.png");}
+#settingsbutton{background-image:url("https://runeapps.org/apps/alt1/afkscape/settingsbutton2.png");}
+#savebutton{background-image:url("https://runeapps.org/apps/alt1/afkscape/savebutton2.png");}
+#feedbackbutton, #introfeedback{background-image:url("https://runeapps.org/apps/alt1/afkscape/feedbackbutton.png");}
+#toiletmode{background-image:url("https://runeapps.org/apps/alt1/afkscape/toiletmode.png");}
+
+#quicksettings{float:right;}
+	#alarmmute{width:20px; height:20px; background:url("https://runeapps.org/apps/alt1/afkscape/volumeicon.png");}
+	#alarmmute.muted{background-position:0px -20px;}
+	#alarmvolume{width:45px; height:20px; background:url("https://runeapps.org/apps/alt1/afkscape/volumeslider.png") 0px 0px;}
+		#alarmvolumeinner{width:0%; height:20px; background:url("https://runeapps.org/apps/alt1/afkscape/volumeslider.png") 0px -20px;}
+	#alarmname{float:right;}
+
+#intro{position:absolute; top:0px; left:0px; padding:5px;}
+.introsection{clear:both; margin-bottom:4px; overflow:auto;}
+.introbutton{width:21px; height:21px; float:left; margin-right:5px;}
+.introbutton:hover{-webkit-filter:brightness(0.9); filter:brightness(0.9);}
+
+.nissmallimagebutton.highlight{background-position:0px -21px; box-shadow:0px 0px 5px #fff;}
+
+.chatbox{}
+	.chatbox-colorbox{display:flex !important;}
+	.chatbox-color{flex:1; border:1px solid rgba(0,0,0,0.4);}
+	.chatbox-menu{display:flex;flex-direction:row;}
+		.chatbox-menuitem{flex:1; margin:3px;}
+		.chatbox-time{}
+		.chatbox-tab{cursor:pointer; border:1px solid rgba(0,0,0,0.6); text-align:center;}
+		.chatbox-tab:hover{background:rgba(0,0,0,0.2);}
+	.chatbox-refresh{}
+	.chatbox-content{background:#0c1a23; padding:3px; overflow-x:auto;}
+		.chatbox-line{font-size:12px; white-space:nowrap; position:relative;}
+			.chatbox-linefrag{display:inline;}
+			.chatbox-line-clickable .chatbox-linefrag{cursor:pointer;}
+			.chatbox-colsearch{opacity:0; color:#bbb; cursor:pointer; position:absolute; top:0px; right:0px;}
+			.chatbox-line:hover .chatbox-colsearch{opacity:1;}
+
+/* Brown theme, matching Fish Flingers. Load after the other stylesheets. */
+:root{--nis-col-std:#e6dac3;--nis-col-low:#a39d88;--nis-col-faded:#6f6958;--nis-col-back:#181513;--nis-col-url:#f1ae41;--nis-col-urlhover:#fff3d6;}
+body.nis{background:#181513;color:#e6dac3;font:12px/1.3 "Segoe UI",Tahoma,Arial,sans-serif;}
+#toiletmode{display:none!important;}
+#settingsbar{background:#2b241e;border-bottom:1px solid #665a3a;}
+.nisseperator{display:none;}
+#presetname{color:#f1ae41;font-weight:bold;margin-left:6px;}
+#alertwrapper{background:#181513;border-top:1px solid #665a3a;}
+.alerter{border-bottom:1px solid #3e3322;}
+.alerter:nth-child(even){background:#211c18;}
+.alerter.notfunctional{background:#120d0b;}
+.al-bar{background:#3e3322;}.al-barinner{background:#f1ae41;}
+.alerter.triggered .al-barinner{background:#ee5a50;}
+
+/* config menus */
+.pb2_nis,.promptbox_nis,.promptbox_nis>*,.pb2_nis .contentboxinner{color:#e6dac3;font-family:"Segoe UI",Tahoma,Arial,sans-serif;}
+.pb2_nis,.promptbox_nis{background:#181513!important;border:2px solid #665a3a!important;border-image:none!important;border-radius:4px;box-shadow:0 0 14px #000;}
+.pb2_nis *{border-image:none!important;}
+.pb2_nis .pb2-header{font-size:13px;font-weight:bold;color:#f1ae41;border-top:none;border-bottom:1px solid #665a3a;padding-bottom:2px;}
+.pb2_nis .pb2-subregion{border-left-color:#665a3a;}
+.pb2_nis .pb2-button,.nisbutton2,.pb2_nis .pb2-button:active{background:#2b241e;border:1px solid #665a3a;color:#e6dac3;}
+.pb2_nis .pb2-button:hover,.nisbutton2:hover{background:#3e3322;border-color:#f1ae41;color:#fff3d6;}
+.pb2_nis input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]),.pb2_nis select,.nisinput,.nisdropdown,.pb2_nis .pb2-string,.pb2_nis .pb2-number,.pb2_nis .pb2-int,.pb2_nis .pb2-color,.pb2_nis .pb2-dropdown{background:#211c18;border:1px solid #665a3a;color:#e6dac3;}
+.pb2_nis input[type=checkbox],.pb2_nis input[type=radio],.pb2_nis input[type=range]{accent-color:#f1ae41;}
+.nisdropdown>option,.pb2_nis option{background:#211c18;color:#e6dac3;}
+.presetentry:hover,.file:hover{background:#2b241e;}
+.presetentry.selected,.file.selected{background:#3e3322;color:#f1ae41;}
+.triggerlines-colbox,.chatbox-content{background:#211c18;border:1px solid #665a3a;}
+.triggerlines-emptyline{color:#a39d88;}
+::-webkit-scrollbar{width:9px;}::-webkit-scrollbar-track{background:#211c18;}::-webkit-scrollbar-thumb{background:#665a3a;border-radius:3px;}
