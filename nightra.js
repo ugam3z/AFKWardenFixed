@@ -28,14 +28,17 @@ function editor(key,live,title,size){
  const row=(t,k)=>el("div",{},t+" ",btn("−5",step(k,-5)),btn("−1",step(k,-1)),btn("+1",step(k,1)),btn("+5",step(k,5)));
  const place=btn("Place at mouse (3 s)",()=>{info.textContent="Hover over the middle of the area to watch…";setTimeout(()=>{
   const m=window.alt1?alt1.mousePosition:-1;if(m<0){info.textContent="Mouse wasn't over RuneScape. Try again.";return}
-  const b=get()||size;set({x:Math.max(0,(m>>16)-(b.w>>1)),y:Math.max(0,(m&65535)-(b.h>>1)),w:b.w,h:b.h});location.reload()},3000)});
+  const b=get()||size;set({x:Math.max(0,(m>>16)-(b.w>>1)),y:Math.max(0,(m&65535)-(b.h>>1)),w:b.w,h:b.h});show()},3000)});
  box(title,info,row("Left / right","x"),row("Up / down","y"),row("Width","w"),row("Height","h"),place,
-  btn("Reset to automatic",()=>{localStorage.removeItem(key);location.reload()}));show()}
+  btn("Reset to automatic",()=>{localStorage.removeItem(key);window[live]=null;setTimeout(show,1000)}));show();
+ // keep the outline on screen while this menu is open, whatever the hide setting says
+ const panel=document.querySelector(".nw-box"),timer=setInterval(()=>{if(!panel.isConnected)return clearInterval(timer);
+  const b=get();if(b&&window.alt1)alt1.overLayRect(A1lib.mixColor(255,255,255),b.x,b.y,b.w,b.h,500,1)},400)}
 
 // info and box buttons on alert rows
 const why={familiar:"No familiar time found. Show the familiar window with its hourglass timer, or the wolf buff icon.",xpcounter:"The XP counter wasn't found. Show the XP panel with its total XP icon, or use Box to place the area over your skill's XP number.",
  actionbar:"The icon for this stat wasn't found. Keep the stat bars visible and unobstructed, at 100% interface scaling.",
- chat:"No chat box was found. Open chat, then use Scan in Settings.",
+ chat:"No chat box is set. Press Draw Box and drag around your chat messages.",
  buffs:"The buff bar wasn't found. Make sure it's visible and has at least one buff."};
 function decorate(){for(const a of document.querySelectorAll("#alertroot .alerter:not([data-nw])")){a.dataset.nw=1;
  const type=(a.className.match(/alerter-(\w+)/)||[])[1],name=a.querySelector(".al-name");

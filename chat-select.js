@@ -111,7 +111,7 @@ for (const proto of [Element.prototype, Document.prototype, DocumentFragment.pro
     try {
       const lib = window.a1lib || window.A1lib;
       if (!box || !window.alt1 || !lib) return;
-      alt1.overLayRect(
+      window.nwOutline?.(
         lib.mixColor(255, 255, 255),
         box.rect.x,
         box.rect.y,
@@ -127,7 +127,7 @@ for (const proto of [Element.prototype, Document.prototype, DocumentFragment.pro
 
   function optionsFor(pos) {
     if (!pos || !Array.isArray(pos.boxes) || pos.boxes.length === 0) {
-      return [{ value: "0", text: "No chat found" }];
+      return [{ value: "0", text: "No box drawn" }];
     }
 
     return pos.boxes.map((box, index) => {
@@ -427,6 +427,18 @@ for (const proto of [Element.prototype, Document.prototype, DocumentFragment.pro
     selector.title = "Choose which chat box to read. Click to scan again.";
     selector.addEventListener("mousedown", () => { if (selector.options.length < 2) refresh(true, true); });
     row.insertBefore(selector, settingsButton.nextSibling);
+
+    const drawButton = document.createElement("button");
+    drawButton.type = "button";
+    drawButton.className = "nw-btn";
+    drawButton.style.cssText = "float:none;flex:none";
+    drawButton.textContent = "Draw Box";
+    drawButton.title = "Drag a box around your chat messages";
+    drawButton.addEventListener("click", () => window.nwChat && window.nwChat.draw(window, (error) => {
+      drawButton.title = error || "Drag a box around your chat messages";
+      drawButton.textContent = error ? "Draw failed" : "Draw Box";
+    }));
+    row.insertBefore(drawButton, selector.nextSibling);
   }
 
   function settingsDom() {
@@ -434,15 +446,7 @@ for (const proto of [Element.prototype, Document.prototype, DocumentFragment.pro
     wrap.className = "nightra-chat-setting";
 
     const selector = makeSelector("nightra-chat-select nightra-chat-select-settings");
-    const scan = document.createElement("input");
-    scan.type = "button";
-    scan.value = "Scan";
-    scan.className = "pb2-button";
-    scan.title = "Find chat boxes";
-    scan.addEventListener("click", () => refresh(true, true));
-
     wrap.appendChild(selector);
-    wrap.appendChild(scan);
     const holder = document.createElement("div");
     holder.appendChild(wrap);
     if (window.nwChat) holder.appendChild(window.nwChat.controls());

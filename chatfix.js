@@ -12,6 +12,5 @@ function boxes(ref){if(!img.clog)return[];const by=(a,b)=>a.x-b.x;
   return w>100&&h>15?{rect:{x,y,width:w,height:h},type:"unknown",leftfound:true,timestamp:false}:null}).filter(Boolean)}
 const timer=setInterval(()=>{const r=window.AfkScripts&&AfkScripts.sharedChatboxReader&&AfkScripts.sharedChatboxReader.reader;if(!r||!r.find)return;clearInterval(timer);
  const old=r.find.bind(r);
- r.find=function(ref){if(localStorage.getItem("nwChatBox")&&window.nwChat){r.pos=null;nwChat.tryFind(r,true);return r.pos}ref=ref||A1lib.captureHoldFullRs();if(!ref)return null;const res=old(ref);if(res&&res.boxes&&res.boxes.length)return res;
-  const list=boxes(ref);if(!list.length)return res;return r.pos={mainbox:list[0],boxes:list}}},100);
+ r.find=function(){r.pos=null;window.nwChat&&nwChat.tryFind(r,true);return r.pos}},100);
 })();

@@ -18,7 +18,7 @@ window.nwStats=function(a){const s=a.vars.stat;let v=fill(s);if(s==="dren"&&v===
  a.functional=v!==null;if(v===null)return a.setTriggered(false);
  const up=a.vars.higherlower==="higher",lim=a.vars.treshold/100;a.bar=up?v:1-v;a.setTriggered(up?v>=lim:v<=lim)};
 // XP: read the total as a number; only an increase counts, so a moving background (transparent panel) is ignored
-let prev=null,odd=null,cand=null,changed=Date.now(),last=0,okAt=0,seen=false,busy=false;
+let prev=null,last_=null,changed=Date.now(),last=0,okAt=0,seen=false,busy=false,lastKey="",lastVal=null,usedAt=0,drawn=0;
 function xpBox(){const m=localStorage.getItem("nwXp");if(m)return JSON.parse(m);const p=locate("xp");return p&&{x:p.x+14,y:p.y+22,w:80,h:16}}
 // keep only white text that has its dark drop shadow, drawn black on white and enlarged for reading
 function clean(d){const w=d.width,h=d.height,a=document.createElement("canvas");a.width=w;a.height=h;const g=a.getContext("2d"),o=g.createImageData(w,h);o.data.fill(255);
@@ -26,16 +26,19 @@ function clean(d){const w=d.width,h=d.height,a=document.createElement("canvas");
  for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){if(lum(x,y)[0]<=150)continue;
   if([[1,1],[1,0],[0,1],[2,2]].some(([p,q])=>x+p<w&&y+q<h&&lum(x+p,y+q)[1]<80))o.data.fill(0,(y*w+x)*4,(y*w+x)*4+3)}
  g.putImageData(o,0,0);const b=document.createElement("canvas");b.width=w*6+40;b.height=h*6+40;const c=b.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,b.width,b.height);c.drawImage(a,20,20,w*6,h*6);return b}
-function take(v){if(prev===null){prev=v;return}if(v===prev){odd=cand=null;return}
- // an increase counts once the next read is at least as high, so a single misread does nothing
- if(v>prev&&v-prev<100000){odd=null;if(cand!==null&&v>=cand){changed=Date.now();prev=cand;cand=v>prev?v:null}else cand=v;return}
- // other changes are adopted only if they show twice (skill switched, or a big reward)
- cand=null;if(v===odd){prev=v;odd=null}else odd=v}
-async function sample(){if(busy||Date.now()-last<600)return;last=Date.now();const B=xpBox();window.nwXpBox=B;if(!B||!window.nwChat){okAt=0;return}
+// two reads that agree (equal, or a normal step up) confirm the lower one, so one bad read can't get stuck
+function take(v){const r=last_;last_=v;if(r===null||v<r||v-r>=100000)return;
+ if(prev!==null&&r>prev)changed=Date.now();prev=r}
+async function sample(){if(busy||Date.now()-last<140)return;last=Date.now();const B=xpBox();window.nwXpBox=B;if(!B||!window.nwChat){okAt=0;return}
  const d=A1lib.capture(B.x,B.y,B.w,B.h);if(!d)return;busy=true;
- try{const t=((await nwChat.raw(clean(d))).match(/\d[\d.,]*/g)||[""]).sort((a,b)=>b.length-a.length)[0].replace(/\D/g,"");if(t.length>=1&&t.length<=10){okAt=Date.now();take(+t);
-   if(window.alt1)alt1.overLayRect(A1lib.mixColor(255,255,255),B.x,B.y,B.w,B.h,1000,1)}}
+ try{const pic=clean(d),key=pic.toDataURL();
+   if(key!==lastKey){const t=((await nwChat.raw(pic)).match(/\d[\d.,]*/g)||[""]).sort((a,b)=>b.length-a.length)[0].replace(/\D/g,"");
+    lastKey=key;lastVal=t.length>=1&&t.length<=10?+t:null}
+   if(lastVal!==null){okAt=Date.now();take(lastVal);
+    if(Date.now()-drawn>900){drawn=Date.now();window.nwOutline?.(A1lib.mixColor(255,255,255),B.x,B.y,B.w,B.h,1000,1)}}}
  catch(e){console.log("xp read failed",e)}finally{busy=false}}
-window.nwXp=function(a){sample();seen=Date.now()-okAt<6000;a.functional=seen;if(!seen){changed=Date.now();a.bar=0;return a.setTriggered(false)}
+// read on its own fast timer while an XP alert is running
+setInterval(()=>{if(Date.now()-usedAt<3000)sample()},150);
+window.nwXp=function(a){usedAt=Date.now();sample();seen=Date.now()-okAt<6000;a.functional=seen;if(!seen){changed=Date.now();a.bar=0;return a.setTriggered(false)}
  a.bar=Math.min(1,(Date.now()-changed)/(1000*a.vars.delay));a.setTriggered(a.bar>=1)};
 })();
