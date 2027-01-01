@@ -33,13 +33,13 @@ function editor(key,live,title,size){
   btn("Reset to automatic",()=>{localStorage.removeItem(key);location.reload()}));show()}
 
 // info and box buttons on alert rows
-const why={xpcounter:"The XP counter wasn't found. Show the XP panel with its total XP icon, or use Box to place the area over your skill's XP number.",
+const why={familiar:"No familiar time found. Show the familiar window with its hourglass timer, or the wolf buff icon.",xpcounter:"The XP counter wasn't found. Show the XP panel with its total XP icon, or use Box to place the area over your skill's XP number.",
  actionbar:"The icon for this stat wasn't found. Keep the stat bars visible and unobstructed, at 100% interface scaling.",
  chat:"No chat box was found. Open chat, then use Scan in Settings.",
  buffs:"The buff bar wasn't found. Make sure it's visible and has at least one buff."};
 function decorate(){for(const a of document.querySelectorAll("#alertroot .alerter:not([data-nw])")){a.dataset.nw=1;
  const type=(a.className.match(/alerter-(\w+)/)||[])[1],name=a.querySelector(".al-name");
- const i=el("button",{type:"button",className:"nw-btn nw-info",textContent:"i",title:"Why isn't this working?",onclick:()=>box("Why this alert isn't working",el("p",{textContent:why[type]||"The interface this alert watches wasn't found. Open it and keep it unobstructed."}))});
+ const i=el("button",{type:"button",className:"nw-btn nw-info",textContent:"i",title:"Why isn't this working?",onclick:()=>box("Why this alert isn't working",el("p",{textContent:why[/familiar/i.test(name.textContent)?"familiar":type]||"The interface this alert watches wasn't found. Open it and keep it unobstructed."}))});
  name.before(i);
  if(type==="xpcounter")name.before(el("button",{type:"button",className:"nw-btn",textContent:"Box",title:"Move or resize the XP area",onclick:()=>editor("nwXp","nwXpBox","Adjust XP box",{w:80,h:16})}))}}
 addEventListener("DOMContentLoaded",()=>{new MutationObserver(decorate).observe(document.getElementById("alertroot"),{childList:true,subtree:true});decorate()});

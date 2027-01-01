@@ -1,3 +1,10 @@
+// Alt1's older browser lacks replaceChildren (used here and in nightra.js)
+for (const proto of [Element.prototype, Document.prototype, DocumentFragment.prototype]) {
+  if (!proto.replaceChildren) proto.replaceChildren = function (...nodes) {
+    while (this.firstChild) this.removeChild(this.firstChild);
+    this.append(...nodes);
+  };
+}
 (function () {
   "use strict";
 
@@ -120,7 +127,7 @@
 
   function optionsFor(pos) {
     if (!pos || !Array.isArray(pos.boxes) || pos.boxes.length === 0) {
-      return [{ value: "0", text: "Auto" }];
+      return [{ value: "0", text: "No chat found" }];
     }
 
     return pos.boxes.map((box, index) => {
@@ -369,7 +376,8 @@
     }
 
     try {
-      if (forceRescan && reader.find) reader.find();
+      if (forceRescan && window.nwChat) window.nwChat.tryFind(reader, true);
+      else if (forceRescan && reader.find) reader.find();
       else shared.tryFind();
     } catch (_) {}
 
@@ -408,7 +416,6 @@
   }
 
   function installToolbarSelector() {
-    return;
     if (document.getElementById("nightra-chat-select")) return;
 
     const settingsButton = document.getElementById("settingsbutton");
@@ -417,6 +424,8 @@
 
     const selector = makeSelector("nightra-chat-select");
     selector.id = "nightra-chat-select";
+    selector.title = "Choose which chat box to read. Click to scan again.";
+    selector.addEventListener("mousedown", () => { if (selector.options.length < 2) refresh(true, true); });
     row.insertBefore(selector, settingsButton.nextSibling);
   }
 
@@ -434,9 +443,12 @@
 
     wrap.appendChild(selector);
     wrap.appendChild(scan);
-    if (window.nwAudioPicker) wrap.appendChild(window.nwAudioPicker());
+    const holder = document.createElement("div");
+    holder.appendChild(wrap);
+    if (window.nwChat) holder.appendChild(window.nwChat.controls());
+    if (window.nwAudioPicker) holder.appendChild(window.nwAudioPicker());
     setTimeout(() => refresh(true, true), 1);
-    return wrap;
+    return holder;
   }
 
   function installStyles() {

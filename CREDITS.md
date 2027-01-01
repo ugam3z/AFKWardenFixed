@@ -77,6 +77,10 @@ RuneScape and its visual assets are trademarks or copyrighted works of Jagex
 Ltd. This project is an unofficial fan utility and is not endorsed by Jagex,
 RuneApps, or the SusAlert maintainers.
 
+## Text recognition
+
+vendor/ocr contains Tesseract.js, tesseract.js-core and the English Tesseract data (Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0).
+
 ## Bundled module notices
 
 ```

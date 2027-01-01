@@ -1,9 +1,9 @@
 {
   "appName": "AFK Warden (by NightraTV)",
   "description": "AFK Warden remix with selectable chat alerts and mining stamina detection.",
-  "appUrl": "./index.html?v=5",
+  "appUrl": "./index.html?v=9",
   "configUrl": "./appconfig.json",
-  "iconUrl": "./assets/icon.svg",
+  "iconUrl": "./icon.png?v=9",
   "defaultWidth": 220,
   "defaultHeight": 138,
   "minWidth": 150,
